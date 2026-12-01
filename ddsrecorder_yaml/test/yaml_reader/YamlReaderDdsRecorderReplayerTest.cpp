@@ -179,7 +179,9 @@ TEST(YamlReaderDdsRecorderReplayerTest, recorder_endpoint_qos_mode)
     }
 
     {
-        Yaml yml = YAML::Load(R"(
+        Yaml yml =
+                YAML::Load(
+            R"(
             dds:
               recorder-profile: "participant_profile"
               endpoint-qos-mode: xml-standalone
@@ -190,7 +192,9 @@ TEST(YamlReaderDdsRecorderReplayerTest, recorder_endpoint_qos_mode)
     }
 
     {
-        Yaml yml = YAML::Load(R"(
+        Yaml yml =
+                YAML::Load(
+            R"(
             dds:
               recorder-profile: "participant_profile"
               endpoint-qos-mode: disabled
@@ -314,7 +318,9 @@ TEST(YamlReaderDdsRecorderReplayerTest, replayer_manual_topic_endpoint_profile_n
 TEST(YamlReaderDdsRecorderReplayerTest, replayer_endpoint_qos_mode)
 {
     {
-        Yaml yml = YAML::Load(R"(
+        Yaml yml =
+                YAML::Load(
+            R"(
             dds:
               replayer-profile: "participant_profile"
             replayer:
@@ -326,7 +332,9 @@ TEST(YamlReaderDdsRecorderReplayerTest, replayer_endpoint_qos_mode)
     }
 
     {
-        Yaml yml = YAML::Load(R"(
+        Yaml yml =
+                YAML::Load(
+            R"(
             dds:
               replayer-profile: "participant_profile"
               endpoint-qos-mode: xml-standalone
@@ -339,7 +347,9 @@ TEST(YamlReaderDdsRecorderReplayerTest, replayer_endpoint_qos_mode)
     }
 
     {
-        Yaml yml = YAML::Load(R"(
+        Yaml yml =
+                YAML::Load(
+            R"(
             dds:
               replayer-profile: "participant_profile"
               endpoint-qos-mode: disabled
@@ -352,7 +362,9 @@ TEST(YamlReaderDdsRecorderReplayerTest, replayer_endpoint_qos_mode)
     }
 
     {
-        Yaml yml = YAML::Load(R"(
+        Yaml yml =
+                YAML::Load(
+            R"(
             dds:
               endpoint-qos-mode: xml-only
             replayer:
