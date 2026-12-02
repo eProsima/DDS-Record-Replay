@@ -76,6 +76,18 @@
                         "type":"string"
                     }
                 },
+                "idl-types-paths":{
+                    "type":"array",
+                    "items":{
+                        "type":"string"
+                    }
+                },
+                "idl-include-paths":{
+                    "type":"array",
+                    "items":{
+                        "type":"string"
+                    }
+                },
                 "transport":{
                     "type":"string",
                     "enum":[
