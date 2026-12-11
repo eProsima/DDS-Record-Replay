@@ -16,7 +16,7 @@
 # RecordReplayTest #
 ####################
 
-# The recorder is built from its sources, as it is a tool and not a library
+# Build the recorder from its sources (it is a tool, not a library)
 set(DDSRECORDER_SOURCE_DIR "${PROJECT_SOURCE_DIR}/../ddsrecorder/src/cpp")
 
 set(TEST_NAME RecordReplayTest)
@@ -56,7 +56,7 @@ add_blackbox_executable(
     "${TEST_EXTRA_HEADERS}"
 )
 
-# Each test runs in its own process, so a replay never shares the type registry of the recording it replays
+# Run each test in its own process (a replay must not see the types registered by its recording)
 set_tests_properties(${TEST_NAME}.record_without_idl_types PROPERTIES FIXTURES_SETUP recording_without_idl_types)
 set_tests_properties(${TEST_NAME}.record_with_idl_types PROPERTIES FIXTURES_SETUP recording_with_idl_types)
 

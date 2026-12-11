@@ -1,6 +1,7 @@
 dds:
-  idl-types-paths:
-    - 3
+  idl:
+    paths:
+      - 3
 
 recorder:
   output:

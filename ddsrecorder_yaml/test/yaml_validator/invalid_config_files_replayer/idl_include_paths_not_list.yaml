@@ -1,5 +1,6 @@
 dds:
-  idl-include-paths: "types/include"
+  idl:
+    include-paths: "types/include"
 
 replayer:
   input-file: "input_file.mcap"

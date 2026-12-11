@@ -1,5 +1,6 @@
 dds:
-  idl-include-paths: "types/include"
+  idl:
+    include-paths: "types/include"
 
 recorder:
   output:

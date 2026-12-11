@@ -1,5 +1,6 @@
 dds:
-  idl-types-priority: "yes"
+  idl:
+    priority: "yes"
 
 recorder:
   output:

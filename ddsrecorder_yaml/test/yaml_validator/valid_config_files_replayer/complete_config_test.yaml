@@ -13,11 +13,11 @@ dds:
   partitions:
     - "partition_1"
 
-  idl-types-paths:
-    - "types/HelloWorld.idl"
-
-  idl-include-paths:
-    - "types/include"
+  idl:
+    paths:
+      - "types/HelloWorld.idl"
+    include-paths:
+      - "types/include"
 
   transport: shm
 

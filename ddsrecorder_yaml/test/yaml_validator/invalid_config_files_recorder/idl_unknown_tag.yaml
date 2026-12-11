@@ -1,0 +1,9 @@
+dds:
+  idl:
+    path:
+      - "types/HelloWorld.idl"
+
+recorder:
+  output:
+    filename: "output"
+    path: "."

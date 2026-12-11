@@ -53,7 +53,7 @@ using namespace eprosima;
 
 namespace test {
 
-// The recordings use their own domains, so they cannot reach each other nor the replays
+// Use a different domain for each recording (they must not reach each other nor the replays)
 constexpr std::uint32_t RECORD_WITHOUT_IDL_TYPES_DOMAIN = 81;
 constexpr std::uint32_t RECORD_WITH_IDL_TYPES_DOMAIN = 82;
 
@@ -70,11 +70,10 @@ const std::string MISSING_IDL = "../../resources/types/configuration/Missing.idl
 } // namespace test
 
 /**
- * Records data whose type is not shared, and replays the recordings.
+ * Records data with type propagation disabled, and replays the recordings.
  *
- * The recordings and the replays are different tests, so CTest runs them in different processes. Registering the
- * type to publish fills the type registry of the process, so a replay in the same process could find the type
- * without loading it from IDL.
+ * The recordings and the replays run in different processes (a replay can only get the type from the recording or
+ * the IDL files).
  */
 class RecordReplayTest : public testing::Test
 {
@@ -86,7 +85,7 @@ protected:
         return (std::filesystem::current_path() / (file_name + ".db")).string();
     }
 
-    //! Publish the messages without sharing their type, while recording them
+    //! Publish the messages with type propagation disabled, while recording them
     void record_(
             const std::string& file_name,
             const std::uint32_t domain,
@@ -99,7 +98,7 @@ protected:
         ddsrecorder::yaml::RecorderConfiguration configuration(yml);
         configuration.dds_configuration->domain = domain;
         configuration.dds_configuration->allowed_partition_list.insert("*");
-        configuration.dds_configuration->idl_types_paths = {idl_types_paths.begin(), idl_types_paths.end()};
+        configuration.dds_configuration->idl_types.paths = {idl_types_paths.begin(), idl_types_paths.end()};
         configuration.sql_enabled = true;
         configuration.mcap_enabled = false;
         configuration.dds_enabled = false;
@@ -150,7 +149,7 @@ protected:
         ddsrecorder::yaml::ReplayerConfiguration configuration(
             (std::filesystem::current_path() / test::REPLAYER_CONFIGURATION).string());
         configuration.replayer_configuration->domain.domain_id = test::DOMAIN;
-        configuration.replayer_configuration->idl_types_paths = {idl_types_paths.begin(), idl_types_paths.end()};
+        configuration.replayer_configuration->idl_types.paths = {idl_types_paths.begin(), idl_types_paths.end()};
 
         auto replayer = std::make_unique<ddsrecorder::replayer::DdsReplayer>(configuration, file_path);
 
@@ -234,7 +233,7 @@ protected:
 };
 
 /**
- * Record data whose type is not shared, without IDL files, so the recording does not have its type.
+ * Record data with type propagation disabled and without IDL files (the recording has no type).
  */
 TEST_F(RecordReplayTest, record_without_idl_types)
 {
@@ -246,7 +245,7 @@ TEST_F(RecordReplayTest, record_without_idl_types)
 }
 
 /**
- * Record data whose type is not shared, with an IDL file, so the recording has the type loaded from it.
+ * Record data with type propagation disabled and an IDL file (the recording has the type loaded from it).
  */
 TEST_F(RecordReplayTest, record_with_idl_types)
 {

@@ -44,7 +44,7 @@ constexpr unsigned int MAX_PARSING_ERRORS = 100;
 } // namespace test
 
 /**
- * Records with a writer that does not share its type, so the type can only come from the IDL files.
+ * Records with a writer that has type propagation disabled (the type can only come from the IDL files).
  */
 class SqlIdlTypesTest : public FileCreationTest
 {
@@ -72,7 +72,7 @@ protected:
             const std::string& file_name,
             const std::vector<std::string>& idl_types_paths)
     {
-        configuration_->dds_configuration->idl_types_paths = {idl_types_paths.begin(), idl_types_paths.end()};
+        configuration_->dds_configuration->idl_types.paths = {idl_types_paths.begin(), idl_types_paths.end()};
 
         record_messages_(file_name, test::IDL_TYPES_MESSAGES);
 
@@ -120,7 +120,7 @@ protected:
 };
 
 /**
- * Records with a writer that shares its type.
+ * Records with a writer that has type propagation enabled.
  */
 class SqlIdlTypesTestDiscovery : public SqlIdlTypesTest
 {
@@ -134,7 +134,7 @@ protected:
 };
 
 /**
- * Without IDL files the type of a writer that does not share it is not recorded.
+ * Without IDL files the type of a writer with type propagation disabled is not recorded.
  */
 TEST_F(SqlIdlTypesTest, no_idl_types)
 {
@@ -152,7 +152,7 @@ TEST_F(SqlIdlTypesTest, no_idl_types)
 }
 
 /**
- * The type of a writer that does not share it is resolved with the IDL file.
+ * The type of a writer with type propagation disabled is resolved with the IDL file.
  */
 TEST_F(SqlIdlTypesTest, idl_types_resolve_type)
 {
@@ -296,7 +296,7 @@ TEST_F(SqlIdlTypesTest, idl_types_several_invalid_paths)
 }
 
 /**
- * A file that does not parse does not prevent recording the type shared by the writer.
+ * A file that does not parse does not prevent recording the type discovered from the writer.
  */
 TEST_F(SqlIdlTypesTestDiscovery, idl_types_malformed_file_keeps_discovered_type)
 {

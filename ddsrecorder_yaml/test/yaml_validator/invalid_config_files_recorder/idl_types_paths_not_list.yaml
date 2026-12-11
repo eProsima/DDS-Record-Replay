@@ -1,5 +1,6 @@
 dds:
-  idl-types-paths: "types/HelloWorld.idl"
+  idl:
+    paths: "types/HelloWorld.idl"
 
 recorder:
   output:
