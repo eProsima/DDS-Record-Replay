@@ -1,0 +1,7 @@
+dds:
+  idl:
+    paths:
+      - 3
+
+replayer:
+  input-file: "input_file.mcap"

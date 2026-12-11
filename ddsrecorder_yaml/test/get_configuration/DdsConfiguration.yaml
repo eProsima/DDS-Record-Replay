@@ -7,3 +7,10 @@ dds:
   ros2-easy-mode: "2.2.2.2"
   whitelist-interfaces:
     - "127.0.0.1"
+  idl:
+    paths:
+      - "types/Second.idl"
+      - "types/First.idl"
+    include-paths:
+      - "include/z"
+      - "include/a"

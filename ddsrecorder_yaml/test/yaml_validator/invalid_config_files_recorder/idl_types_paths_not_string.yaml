@@ -1,0 +1,9 @@
+dds:
+  idl:
+    paths:
+      - 3
+
+recorder:
+  output:
+    filename: "output"
+    path: "."

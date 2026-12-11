@@ -15,6 +15,13 @@ dds:
   partitions:
     - "partition_1"
 
+  idl:
+    paths:
+      - "types/HelloWorld.idl"
+    include-paths:
+      - "types/include"
+    priority: false
+
   transport: shm
 
   ros2-easy-mode: "127.0.0.1"

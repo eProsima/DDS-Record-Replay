@@ -1,0 +1,6 @@
+dds:
+  idl:
+    priority: true
+
+replayer:
+  input-file: "input_file.mcap"

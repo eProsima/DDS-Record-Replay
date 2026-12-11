@@ -315,6 +315,13 @@ void ReplayerConfiguration::load_dds_configuration_(
                         version);
     }
 
+    /////
+    // Get optional IDL configuration
+    if (YamlReader::is_tag_present(yml, IDL_TAG))
+    {
+        replayer_configuration->idl_types = YamlReader::get<IdlTypesConfiguration>(yml, IDL_TAG, version);
+    }
+
     // Optional get Transport protocol
     if (YamlReader::is_tag_present(yml, TRANSPORT_DESCRIPTORS_TRANSPORT_TAG))
     {

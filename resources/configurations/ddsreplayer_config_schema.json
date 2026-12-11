@@ -76,6 +76,24 @@
                         "type":"string"
                     }
                 },
+                "idl":{
+                    "type":"object",
+                    "additionalProperties":false,
+                    "properties":{
+                        "paths":{
+                            "type":"array",
+                            "items":{
+                                "type":"string"
+                            }
+                        },
+                        "include-paths":{
+                            "type":"array",
+                            "items":{
+                                "type":"string"
+                            }
+                        }
+                    }
+                },
                 "transport":{
                     "type":"string",
                     "enum":[

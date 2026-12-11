@@ -1,0 +1,7 @@
+dds:
+  idl:
+    path:
+      - "types/HelloWorld.idl"
+
+replayer:
+  input-file: "input_file.mcap"
