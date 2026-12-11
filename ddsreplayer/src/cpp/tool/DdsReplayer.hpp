@@ -97,9 +97,9 @@ protected:
             const participants::DynamicTypesCollection& dynamic_types);
 
     /**
-     * @brief Register the types of the configured IDL types paths that are not in \c registered_types.
+     * @brief Register the IDL types that are not in \c registered_types.
      *
-     * The recorded types are kept, as they are the ones the recorded data was serialized with.
+     * The recorded types are not replaced (the recorded data was serialized with them).
      *
      * @param registered_types: The registered types, completed with the ones loaded from IDL.
      */

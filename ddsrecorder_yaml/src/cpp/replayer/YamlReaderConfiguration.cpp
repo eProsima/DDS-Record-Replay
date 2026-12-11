@@ -309,18 +309,10 @@ void ReplayerConfiguration::load_dds_configuration_(
     }
 
     /////
-    // Get optional IDL types paths
-    if (YamlReader::is_tag_present(yml, IDL_TYPES_PATHS_TAG))
+    // Get optional IDL configuration
+    if (YamlReader::is_tag_present(yml, IDL_TAG))
     {
-        replayer_configuration->idl_types_paths = YamlReader::get_set<std::string>(yml, IDL_TYPES_PATHS_TAG, version);
-    }
-
-    /////
-    // Get optional IDL include paths, kept in order as it is the search order
-    if (YamlReader::is_tag_present(yml, IDL_INCLUDE_PATHS_TAG))
-    {
-        const auto idl_include_paths = YamlReader::get_list<std::string>(yml, IDL_INCLUDE_PATHS_TAG, version);
-        replayer_configuration->idl_include_paths = {idl_include_paths.begin(), idl_include_paths.end()};
+        replayer_configuration->idl_types = YamlReader::get<IdlTypesConfiguration>(yml, IDL_TAG, version);
     }
 
     // Optional get Transport protocol

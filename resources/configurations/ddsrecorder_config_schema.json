@@ -71,20 +71,26 @@
                         "type":"string"
                     }
                 },
-                "idl-types-paths":{
-                    "type":"array",
-                    "items":{
-                        "type":"string"
+                "idl":{
+                    "type":"object",
+                    "additionalProperties":false,
+                    "properties":{
+                        "paths":{
+                            "type":"array",
+                            "items":{
+                                "type":"string"
+                            }
+                        },
+                        "include-paths":{
+                            "type":"array",
+                            "items":{
+                                "type":"string"
+                            }
+                        },
+                        "priority":{
+                            "type":"boolean"
+                        }
                     }
-                },
-                "idl-include-paths":{
-                    "type":"array",
-                    "items":{
-                        "type":"string"
-                    }
-                },
-                "idl-types-priority":{
-                    "type":"boolean"
                 },
                 "transport":{
                     "type":"string",

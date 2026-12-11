@@ -164,10 +164,10 @@ DdsReplayer::DdsReplayer(
         // Complete them with the types loaded from IDL
         register_idl_types_(registered_types);
     }
-    else if (!configuration.replayer_configuration->idl_types_paths.empty())
+    else if (!configuration.replayer_configuration->idl_types.paths.empty())
     {
         EPROSIMA_LOG_WARNING(DDSREPLAYER_EXECUTION,
-                "The IDL types paths are ignored, as the types are not replayed.");
+                "The IDL paths are ignored, as the types are not replayed.");
     }
 
     // Store the topics as built-in topics
@@ -227,17 +227,17 @@ std::map<std::string, fastdds::dds::xtypes::TypeIdentifierPair> DdsReplayer::reg
 void DdsReplayer::register_idl_types_(
         std::map<std::string, fastdds::dds::xtypes::TypeIdentifierPair>& registered_types)
 {
-    const auto& idl_types_paths = configuration_.replayer_configuration->idl_types_paths;
+    const auto& idl_types_paths = configuration_.replayer_configuration->idl_types.paths;
 
     if (idl_types_paths.empty())
     {
         return;
     }
 
-    // Problems are logged while loading, and the types that could be loaded are still used
+    // Load the IDL types, skipping the ones that cannot be loaded (already logged)
     std::vector<fastdds::dds::DynamicType::_ref_type> idl_types;
     ddspipe::participants::load_idl_types({idl_types_paths.begin(), idl_types_paths.end()},
-            configuration_.replayer_configuration->idl_include_paths, idl_types);
+            configuration_.replayer_configuration->idl_types.include_paths, idl_types);
 
     auto& type_object_registry = fastdds::dds::DomainParticipantFactory::get_instance()->type_object_registry();
 
@@ -245,7 +245,7 @@ void DdsReplayer::register_idl_types_(
     {
         const auto type_name = type->get_name().to_string();
 
-        // The recorded types are kept, as the recorded data was serialized with them
+        // Keep the recorded types (the recorded data was serialized with them)
         if (registered_types.find(type_name) != registered_types.end())
         {
             continue;
